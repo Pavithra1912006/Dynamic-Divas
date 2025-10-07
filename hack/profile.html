@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - CSD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>👤 Student Profile</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="leaderboard.html">Leaderboard</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="profile-section">
+            <div class="card profile-card">
+                <div class="profile-header">
+                    <div class="avatar">🌱</div>
+                    <div class="profile-info">
+                        <h2 id="student-name">EcoStudent</h2>
+                        <p id="student-level">Level 5 - Eco Warrior</p>
+                        <p id="student-points">1,250 Total Points</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card achievements-card">
+                <h3>🏆 Achievements</h3>
+                <div class="achievements-grid">
+                    <div class="achievement earned">
+                        <span class="badge">♻️</span>
+                        <span class="title">Recycling Master</span>
+                        <span class="desc">Recycled 50 items</span>
+                    </div>
+                    <div class="achievement earned">
+                        <span class="badge">🚲</span>
+                        <span class="title">Bike Champion</span>
+                        <span class="desc">Biked 20 times</span>
+                    </div>
+                    <div class="achievement">
+                        <span class="badge">🌱</span>
+                        <span class="title">Tree Hugger</span>
+                        <span class="desc">Plant 10 trees</span>
+                    </div>
+                    <div class="achievement">
+                        <span class="badge">💡</span>
+                        <span class="title">Energy Saver</span>
+                        <span class="desc">Save energy 30 times</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card stats-card">
+                <h3>📊 Personal Statistics</h3>
+                <div class="personal-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Activities:</span>
+                        <span class="stat-value">87</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Streak Days:</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Rank:</span>
+                        <span class="stat-value">#3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Challenges Completed:</span>
+                        <span class="stat-value">15</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card settings-card">
+                <h3>⚙️ Settings</h3>
+                <div class="settings-form">
+                    <label>
+                        <input type="checkbox" checked> Email Notifications
+                    </label>
+                    <label>
+                        <input type="checkbox" checked> Weekly Reports
+                    </label>
+                    <label>
+                        <input type="checkbox"> SMS Reminders
+                    </label>
+                    <button onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function saveSettings() {
+            alert('Settings saved successfully!');
+        }
+
+        // Load profile data
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('csd-gamestate');
+            if (saved) {
+                const gameState = JSON.parse(saved);
+                document.getElementById('student-points').textContent = `${gameState.points} Total Points`;
+                
+                // Calculate level based on points
+                const level = Math.floor(gameState.points / 200) + 1;
+                document.getElementById('student-level').textContent = `Level ${level} - Eco Warrior`;
+            }
+        });
+    </script>
+</body>
+</html>

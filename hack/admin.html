@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CSD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🔧 Admin Dashboard</h1>
+        <nav>
+            <a href="index.html">Student View</a>
+            <a href="analytics.html">Analytics</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="dashboard-grid">
+            <div class="card">
+                <h3>📊 Campus Statistics</h3>
+                <div class="admin-stats">
+                    <div class="stat">
+                        <span class="value">1,247</span>
+                        <span class="label">Active Students</span>
+                    </div>
+                    <div class="stat">
+                        <span class="value">15,680</span>
+                        <span class="label">Total Points Earned</span>
+                    </div>
+                    <div class="stat">
+                        <span class="value">89.5</span>
+                        <span class="label">kg CO₂ Saved Today</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Challenge Management</h3>
+                <div class="challenge-form">
+                    <input type="text" id="challenge-name" placeholder="Challenge Name">
+                    <input type="number" id="challenge-target" placeholder="Target (e.g., 10)">
+                    <select id="challenge-type">
+                        <option value="recycle">Recycling</option>
+                        <option value="bike">Biking</option>
+                        <option value="energy">Energy Saving</option>
+                        <option value="plant">Tree Planting</option>
+                    </select>
+                    <button onclick="createChallenge()">Create Challenge</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🏆 Top Performers</h3>
+                <div class="top-performers">
+                    <div class="performer">EcoWarrior - 1,250 pts</div>
+                    <div class="performer">GreenGuru - 980 pts</div>
+                    <div class="performer">NatureLover - 875 pts</div>
+                    <div class="performer">EcoChamp - 720 pts</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📢 Announcements</h3>
+                <div class="announcement-form">
+                    <textarea id="announcement-text" placeholder="Enter announcement..."></textarea>
+                    <button onclick="sendAnnouncement()">Send to All Students</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function createChallenge() {
+            const name = document.getElementById('challenge-name').value;
+            const target = document.getElementById('challenge-target').value;
+            const type = document.getElementById('challenge-type').value;
+            
+            if (name && target) {
+                alert(`Challenge "${name}" created successfully!`);
+                document.getElementById('challenge-name').value = '';
+                document.getElementById('challenge-target').value = '';
+            }
+        }
+
+        function sendAnnouncement() {
+            const text = document.getElementById('announcement-text').value;
+            if (text) {
+                alert('Announcement sent to all students!');
+                document.getElementById('announcement-text').value = '';
+            }
+        }
+    </script>
+</body>
+</html>

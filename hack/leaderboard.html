@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - CSD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🏆 Campus Leaderboard</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="leaderboard-section">
+            <div class="card">
+                <div class="leaderboard-tabs">
+                    <button class="tab active" onclick="showTab('weekly')">This Week</button>
+                    <button class="tab" onclick="showTab('monthly')">This Month</button>
+                    <button class="tab" onclick="showTab('alltime')">All Time</button>
+                </div>
+
+                <div id="weekly" class="tab-content active">
+                    <div class="podium">
+                        <div class="podium-item second">
+                            <div class="rank">🥈</div>
+                            <div class="name">GreenGuru</div>
+                            <div class="points">980 pts</div>
+                        </div>
+                        <div class="podium-item first">
+                            <div class="rank">🥇</div>
+                            <div class="name">EcoWarrior</div>
+                            <div class="points">1,250 pts</div>
+                        </div>
+                        <div class="podium-item third">
+                            <div class="rank">🥉</div>
+                            <div class="name">NatureLover</div>
+                            <div class="points">875 pts</div>
+                        </div>
+                    </div>
+
+                    <div class="full-leaderboard">
+                        <div class="leader-row">
+                            <span class="position">4</span>
+                            <span class="player">EcoChamp</span>
+                            <span class="score">720 pts</span>
+                        </div>
+                        <div class="leader-row">
+                            <span class="position">5</span>
+                            <span class="player">GreenThumb</span>
+                            <span class="score">650 pts</span>
+                        </div>
+                        <div class="leader-row current">
+                            <span class="position">6</span>
+                            <span class="player">You</span>
+                            <span class="score" id="user-position">580 pts</span>
+                        </div>
+                        <div class="leader-row">
+                            <span class="position">7</span>
+                            <span class="player">EcoFriend</span>
+                            <span class="score">520 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="monthly" class="tab-content">
+                    <div class="full-leaderboard">
+                        <div class="leader-row">
+                            <span class="position">1</span>
+                            <span class="player">SuperEco</span>
+                            <span class="score">4,250 pts</span>
+                        </div>
+                        <div class="leader-row">
+                            <span class="position">2</span>
+                            <span class="player">EcoMaster</span>
+                            <span class="score">3,980 pts</span>
+                        </div>
+                        <div class="leader-row">
+                            <span class="position">3</span>
+                            <span class="player">GreenHero</span>
+                            <span class="score">3,675 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="alltime" class="tab-content">
+                    <div class="full-leaderboard">
+                        <div class="leader-row">
+                            <span class="position">1</span>
+                            <span class="player">EcoLegend</span>
+                            <span class="score">15,250 pts</span>
+                        </div>
+                        <div class="leader-row">
+                            <span class="position">2</span>
+                            <span class="player">UltimateGreen</span>
+                            <span class="score">12,980 pts</span>
+                        </div>
+                        <div class="leader-row">
+                            <span class="position">3</span>
+                            <span class="player">EcoKing</span>
+                            <span class="score">11,675 pts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card team-challenges">
+                <h3>👥 Team Challenges</h3>
+                <div class="team-list">
+                    <div class="team-item">
+                        <span class="team-name">🌿 Green Warriors</span>
+                        <span class="team-score">2,450 pts</span>
+                    </div>
+                    <div class="team-item">
+                        <span class="team-name">♻️ Eco Defenders</span>
+                        <span class="team-score">2,180 pts</span>
+                    </div>
+                    <div class="team-item">
+                        <span class="team-name">🌱 Nature Squad</span>
+                        <span class="team-score">1,920 pts</span>
+                    </div>
+                </div>
+                <button onclick="joinTeam()">Join a Team</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function joinTeam() {
+            alert('Team joining feature coming soon!');
+        }
+
+        // Update user position based on saved points
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('csd-gamestate');
+            if (saved) {
+                const gameState = JSON.parse(saved);
+                document.getElementById('user-position').textContent = `${gameState.points} pts`;
+            }
+        });
+    </script>
+</body>
+</html>
